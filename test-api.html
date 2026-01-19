@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+</head>
+<body>
+    <h1>Testing Deployed APIs</h1>
+    <button onclick="testGetItems()">Test GET /api/items</button>
+    <button onclick="testGetSingleItem()">Test GET /api/items/1</button>
+    <button onclick="testPostItem()">Test POST /api/items</button>
+    
+    <div id="results"></div>
+
+    <script>
+        async function testGetItems() {
+            try {
+                const response = await fetch('https://nextjs-app-nine-nu.vercel.app/api/items');
+                const data = await response.json();
+                document.getElementById('results').innerHTML = 
+                    '<h3>GET /api/items Result:</h3><pre>' + JSON.stringify(data, null, 2) + '</pre>';
+            } catch (error) {
+                document.getElementById('results').innerHTML = 
+                    '<h3>Error:</h3><pre>' + error.message + '</pre>';
+            }
+        }
+
+        async function testGetSingleItem() {
+            try {
+                const response = await fetch('https://nextjs-app-nine-nu.vercel.app/api/items/1');
+                const data = await response.json();
+                document.getElementById('results').innerHTML = 
+                    '<h3>GET /api/items/1 Result:</h3><pre>' + JSON.stringify(data, null, 2) + '</pre>';
+            } catch (error) {
+                document.getElementById('results').innerHTML = 
+                    '<h3>Error:</h3><pre>' + error.message + '</pre>';
+            }
+        }
+
+        async function testPostItem() {
+            try {
+                const response = await fetch('https://nextjs-app-nine-nu.vercel.app/api/items', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        name: 'Test Item',
+                        description: 'This is a test item from API test',
+                        price: 99.99,
+                        category: 'Test'
+                    })
+                });
+                const data = await response.json();
+                document.getElementById('results').innerHTML = 
+                    '<h3>POST /api/items Result:</h3><pre>' + JSON.stringify(data, null, 2) + '</pre>';
+            } catch (error) {
+                document.getElementById('results').innerHTML = 
+                    '<h3>Error:</h3><pre>' + error.message + '</pre>';
+            }
+        }
+    </script>
+</body>
+</html>
