@@ -28,6 +28,29 @@ A modern, full-stack web application built with Next.js 15 that allows users to 
 - **Styling**: Tailwind CSS with custom components
 - **HTTP Client**: Fetch API
 
+## 🚀 Live Demo
+
+**Deployed Application**: https://nextjs-app-nine-nu.vercel.app
+
+### Login Credentials
+- **Email**: `admin@example.com`
+- **Password**: `password123`
+
+## 🚀 Deployment
+
+This application is deployed on Vercel and uses Next.js API routes instead of a separate Express server for production compatibility.
+
+### Deploy Your Own
+1. Fork this repository
+2. Connect to Vercel
+3. Deploy automatically
+
+Or use Vercel CLI:
+```bash
+npm install -g vercel
+vercel --prod
+```
+
 ## 📋 Setup & Installation
 
 ### Prerequisites
@@ -46,28 +69,14 @@ A modern, full-stack web application built with Next.js 15 that allows users to 
    npm install
    ```
 
-3. **Start the development servers**
-   
-   **Option 1: Run both servers simultaneously (Recommended)**
-   ```bash
-   npm run dev:all
-   ```
-   
-   **Option 2: Run servers separately**
-   
-   Terminal 1 - Express API Server:
-   ```bash
-   npm run server
-   ```
-   
-   Terminal 2 - Next.js Development Server:
+3. **Start the development server**
    ```bash
    npm run dev
    ```
 
 4. **Access the application**
-   - Frontend: http://localhost:3000
-   - API Server: http://localhost:3001
+   - Local Development: http://localhost:3000
+   - Live Demo: https://nextjs-app-nine-nu.vercel.app
 
 ## 🔐 Authentication
 
@@ -79,11 +88,14 @@ The application uses a mock authentication system for demonstration purposes.
 
 ## 📚 API Endpoints
 
-The Express.js server provides the following endpoints:
+The application uses Next.js API routes:
 
 - `GET /api/items` - Fetch all items
-- `GET /api/items/:id` - Fetch single item by ID
+- `GET /api/items/[id]` - Fetch single item by ID
 - `POST /api/items` - Add new item (requires authentication)
+
+For local development, you can also run the Express server:
+- `npm run server` - Start Express server on port 3001
 
 ## 🗂️ Project Structure
 
